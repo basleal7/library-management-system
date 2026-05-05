@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Research Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <h2>Student Research Search</h2>
+</div>
+
+<div class="search-box">
+    <form method="POST">
+        <input type="text" name="query" placeholder="Use AND, OR, NOT" value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<p class="found">Found {{ results|length }} results</p>
+
+<div class="results">
+    {% for r in results %}
+    <div class="card">
+        <h3>{{ r.title }}</h3>
+        <p>by {{ r.author }}</p>
+        <span class="score">Relevance: {{ r.score }}%</span>
+        <p>{{ r.snippet }}</p>
+        <a href="#">Read full paper →</a>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
