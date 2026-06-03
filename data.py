@@ -19,18 +19,27 @@ manual_documents = [
         "title": "Artificial Intelligence",
         "author": "John Smith",
         "content": "Artificial intelligence enables machines to simulate human intelligence and solve problems automatically."
+        
+    },
+     {
+        "title": "information retrival",
+        "author": "basleal",
+        "content": "information retrival is the searching and indexing method of information."
+        
     },
 
     {
         "title": "Machine Learning Basics",
         "author": "Sara Lee",
-        "content": "Machine learning is a branch of AI that allows systems to learn from data and improve performance."
+        "content": "Machine learning is a branch of AI that allows systems to learn from data and improve performance.",
+        
     },
 
     {
         "title": "Information Retrieval",
         "author": "Michael Brown",
         "content": "Information retrieval systems use TF IDF cosine similarity indexing and ranking algorithms."
+        
     }
 
 ]

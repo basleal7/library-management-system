@@ -1,73 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Student Research Search</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
 </head>
 
 <body>
 
-<div class="header">
-    <h2>Student Research Search</h2>
-</div>
+    <!-- HEADER -->
+    <div class="header">
 
-<div class="search-box">
+        <div class="logo-section">
 
-    <form method="POST">
+            <h1>📚 Library book Retrieval</h1>
 
-        <input
-            type="text"
-            name="query"
-            placeholder="Use AND, OR, NOT"
-            value="{{ query }}"
-        >
+            <p>
+                Intelligent Information Retrieval System
+            </p>
 
-        <button type="submit">
-            Search
-        </button>
+        </div>
 
-    </form>
-
-</div>
-
-<p class="found">
-    Found {{ results|length }} results
-</p>
-
-<div class="results">
-
-    {% for r in results %}
-
-    <div class="card">
-
-        <h3>{{ r.title }}</h3>
-
-        <p>
-            by {{ r.author }}
-        </p>
-
-        <span class="score">
-            Relevance: {{ r.score }}%
-        </span>
-
-        <p>
-            {{ r.snippet }}
-        </p>
-
-        <a href="{{ url_for('uploaded_file', filename=r.file) }}"
-           target="_blank">
-
-            Read full paper →
-
+        <a href="/logout" class="logout-btn">
+            Logout
         </a>
 
     </div>
 
-    {% endfor %}
+    <!-- SEARCH SECTION -->
+    <div class="search-container">
 
-</div>
+        <form method="POST" class="search-form">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Search research papers... (AND, OR, NOT)"
+                value="{{ query }}"
+                required
+            >
+
+            <button type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+        <div class="tips">
+
+            <p>
+                Example:
+                <span>machine AND learning</span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-container">
+
+        <h2>
+            Found {{ results|length }} Results
+        </h2>
+
+        {% for r in results %}
+
+        <div class="card">
+
+            <div class="card-top">
+
+                <h3>{{ r.title }}</h3>
+
+                <span class="score">
+                    {{ r.score }}%
+                </span>
+
+            </div>
+
+            <p class="author">
+                👤 {{ r.author }}
+            </p>
+
+            <p class="snippet">
+                {{ r.snippet }}
+            </p>
+
+            <a
+                href="{{ url_for('uploaded_file', filename=r.file) }}"
+                target="_blank"
+                class="read-btn"
+            >
+                📄 Read Full Paper
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
 
 </body>
 </html>

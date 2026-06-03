@@ -1,10 +1,10 @@
-from flask import Flask, render_template, request, send_from_directory
+from flask import Flask, render_template, request, send_from_directory, redirect, url_for, session
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from data import load_documents, preprocess
 
 app = Flask(__name__)
-
+app.secret_key = "mysecretkey"
 # -----------------------------
 # Load documents
 # -----------------------------
@@ -74,18 +74,55 @@ def boolean_filter(query, docs):
 
         if query in doc["content"].lower()
         or query in doc["title"].lower()
+        or query in doc["author"].lower()
 
     ]
 
 # -----------------------------
 # Main page
 # -----------------------------
+# -----------------------------
+# Login Page
+# -----------------------------
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    error = ""
+
+    if request.method == "POST":
+
+        username = request.form["username"]
+        password = request.form["password"]
+
+        # Simple login
+        if username == "boss" and password == "1234":
+
+            session["user"] = username
+
+            return redirect(url_for("index"))
+
+        else:
+            error = "Invalid Username or Password"
+
+    return render_template("login.html", error=error)
+
+# -----------------------------
+# Logout
+# -----------------------------
+@app.route("/logout")
+def logout():
+
+    session.pop("user", None)
+
+    return redirect(url_for("login"))
 @app.route("/", methods=["GET", "POST"])
 def index():
 
+    if "user" not in session:
+        return redirect(url_for("login"))
+
     results = []
     query = ""
-
     if request.method == "POST":
 
         query = request.form["query"]
